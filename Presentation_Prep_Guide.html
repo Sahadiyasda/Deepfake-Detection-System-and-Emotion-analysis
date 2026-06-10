@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation & Viva Prep Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    </script>
+    <style>
+        :root {
+            --bg-color: #0b0b0f;
+            --card-bg: rgba(22, 22, 33, 0.9);
+            --primary-color: #6366f1;
+            --secondary-color: #06b6d4;
+            --accent-color: #f43f5e;
+            --text-color: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --code-bg: #1e1e2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            backdrop-filter: blur(12px);
+        }
+
+        .cover-page {
+            text-align: center;
+            padding: 100px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .cover-page h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 30%, var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+
+        .cover-page .subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .cover-page .meta {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 50px;
+            color: #e2e8f0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            color: #38bdf8;
+        }
+
+        p {
+            margin-bottom: 18px;
+            color: #e2e8f0;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--secondary-color);
+            transition: all 0.2s;
+        }
+
+        a:hover {
+            color: #22d3ee;
+            border-bottom-style: solid;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 25px;
+            color: #e2e8f0;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* Strong styles */
+        strong {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* Inline code */
+        code {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            background-color: rgba(255,255,255,0.08);
+            color: #f43f5e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* Blocks of code */
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            margin-bottom: 25px;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: #e2e8f0;
+            padding: 0;
+            border-radius: 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: block;
+        }
+
+        /* Latex style formula display */
+        .math {
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--secondary-color);
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+
+        /* Page break class for printing */
+        .page-break {
+            page-break-after: always;
+            height: 0;
+            margin: 0;
+            border: 0;
+        }
+
+        .print-btn-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border-color), transparent);
+            margin: 40px 0;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                font-size: 11pt !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+                width: 100% !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .print-btn-container, .no-print {
+                display: none !important;
+            }
+
+            .cover-page {
+                height: 100vh !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: center !important;
+                align-items: center !important;
+                page-break-after: always !important;
+            }
+
+            .cover-page h1 {
+                color: #000000 !important;
+                -webkit-text-fill-color: #000000 !important;
+                font-size: 32pt !important;
+                text-shadow: none !important;
+            }
+
+            .cover-page .subtitle {
+                color: #555555 !important;
+                font-size: 18pt !important;
+            }
+
+            h1, h2, h3, h4 {
+                color: #000000 !important;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+            }
+
+            h1 {
+                border-bottom: 2px solid #333333 !important;
+                font-size: 20pt !important;
+                margin-top: 30pt !important;
+            }
+
+            h2 {
+                border-bottom: 1px solid #666666 !important;
+                font-size: 16pt !important;
+                margin-top: 25pt !important;
+            }
+
+            h3 {
+                font-size: 13pt !important;
+            }
+
+            p, li {
+                color: #000000 !important;
+                font-size: 11pt !important;
+            }
+
+            pre {
+                background-color: #f4f4f5 !important;
+                border: 1px solid #e4e4e7 !important;
+                page-break-inside: avoid !important;
+            }
+
+            pre code {
+                color: #000000 !important;
+            }
+
+            code {
+                background-color: #f4f4f5 !important;
+                color: #d0173e !important;
+                border: 1px solid #e4e4e7 !important;
+            }
+
+            .math {
+                background: #f0fdfa !important;
+                color: #0d9488 !important;
+                border: 1px solid #ccfbf1 !important;
+            }
+
+            a {
+                color: #0000ff !important;
+                text-decoration: underline !important;
+            }
+
+            .page-break {
+                page-break-after: always !important;
+                display: block !important;
+            }
+
+            .mermaid {
+                page-break-inside: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-btn-container no-print">
+        <button class="print-btn" onclick="window.print()">Export / Save as PDF</button>
+        <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-secondary);">
+            Tip: Press the button above to print. In the printer dialogue, select <strong>"Save as PDF"</strong> as the destination.
+        </p>
+    </div>
+
+    <div class="container">
+        <div class="cover-page">
+<h1>Presentation & Viva Preparation Guide</h1>
+<p class="subtitle">Deepfake Detection & Emotion Analysis System</p>
+<p class="meta">Created for Tomorrow's Presentation</p>
+</div>
+<div class="page-break"></div>
+<p>Welcome! This guide is designed to prepare you completely for your presentation tomorrow on the <strong>Deepfake Detection & Emotion Analysis System</strong>. It provides a detailed, line-by-line code explanation of every file in the codebase and a comprehensive list of Viva (oral exam) questions you might face.</p>
+<hr/>
+<h2>1. High-Level Architecture & Execution Workflow</h2>
+<p>The system is designed as a secure, real-time, deep-learning-powered client-server application. Here is how data flows through the application:</p>
+<pre><code class="language-mermaid">graph TD
+    A[User visits Web UI] --&gt; B[User uploads/drags image]
+    B --&gt; C[Frontend JS intercept file upload]
+    C --&gt; D[Async POST fetch request to Flask /predict]
+    D --&gt; E[Flask Backend processes image &amp; rescales by 1/255]
+    E --&gt; F[Inference via custom MobileNetV2 model]
+    F --&gt;|Result &lt;= 0.5| G[Classified as FAKE / AI Generated]
+    F --&gt;|Result &gt; 0.5| H[Classified as REAL]
+    H --&gt; I[DeepFace analyze runs VGG-Face]
+    I --&gt; J[Extract dominant emotion e.g., Happy, Sad, Neutral]
+    G --&gt; K[Return JSON Response to Frontend]
+    J --&gt; K
+    K --&gt; L[JS renders result status, confidence &amp; emotion badge]
+</code></pre>
+<h3>Key Execution Steps:</h3>
+<ol>
+<li><strong>Model Creation & Training (<code>train.py</code>)</strong>: You use Transfer Learning with a pre-trained <strong>MobileNetV2</strong> model on ImageNet. You freeze its feature extractor layers and add a custom dense head layer. The trained model is saved as a native <strong>Keras 3 (.keras)</strong> file.</li>
+<li><strong>Backend Serving (<code>app.py</code>)</strong>: A Flask application acts as the backend server. Upon startup or first request, it loads <code>deepfake_model.keras</code>.</li>
+<li><strong>Frontend Presentation (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>)</strong>: A dark-themed, glassmorphic layout is served. Users drag-and-drop or select an image. An AJAX request transmits the image to the Flask API.</li>
+<li><strong>Combined Inference Engine</strong>:</li>
+</ol>
+<ul>
+<li>The image is normalized and sent through the MobileNetV2-based model.</li>
+<li>If the output probability is <span class="math">> 0.5</span>, the face is classified as <strong>REAL</strong>. The backend then feeds the original image into <strong>DeepFace</strong> to determine facial emotion (utilizing a VGG-Face backbone).</li>
+<li>If the output probability is <span class="math">\le 0.5</span>, the face is flagged as a <strong>FAKE</strong> (deepfake), and no emotion analysis is run (as deepfakes might display corrupted emotional expressions or represent synthesized non-humans).</li>
+</ul>
+<ol>
+<li><strong>Dynamic Response</strong>: Results are returned in JSON format and immediately displayed without reloading the page.</li>
+</ol>
+<hr/>
+<div class="page-break"></div>
+<h2>2. Line-by-Line Code Explanations</h2>
+<p>Here is a full breakdown of each file in your project, explaining exactly what each line does.</p>
+<h3>A. The Training Script (`train_model/train.py`)</h3>
+<p>This script prepares the dataset, designs the model via Transfer Learning, and trains it.</p>
+<pre><code class="language-python"># Lines 1-6: Importing Libraries
+import keras
+from keras.preprocessing.image import ImageDataGenerator
+from keras.applications import MobileNetV2
+from keras.layers import Dense, GlobalAveragePooling2D, Dropout
+from keras.models import Model
+from keras.optimizers import Adam
+import os
+</code></pre>
+<ul>
+<li><strong><code>keras</code></strong>: The modern high-level neural networks API (Keras 3) utilized to build and train the network.</li>
+<li><strong><code>ImageDataGenerator</code></strong>: Keras helper class that rescales pixels, implements data augmentation (rotations, flips), and reads files directly from directories.</li>
+<li><strong><code>MobileNetV2</code></strong>: A state-of-the-art light-weight convolutional neural network pre-trained on ImageNet. Used as our feature extractor.</li>
+<li><strong><code>Dense, GlobalAveragePooling2D, Dropout</code></strong>: Layers used to build the custom classification head.</li>
+<li><strong><code>Model</code></strong>: Functional API class used to bundle inputs and outputs.</li>
+<li><strong><code>Adam</code></strong>: Optimization algorithm that dynamically updates weights.</li>
+<li><strong><code>os</code></strong>: Standard library used to manage file and folder paths cross-platform.</li>
+</ul>
+<pre><code class="language-python"># Lines 9-15: Configuration Parameters
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+IMG_SIZE = (128, 128)
+BATCH_SIZE = 32
+EPOCHS = 10
+TRAIN_DIR = os.path.join(BASE_DIR, 'dataset', 'train')
+VAL_DIR = os.path.join(BASE_DIR, 'dataset', 'val')
+</code></pre>
+<ul>
+<li><strong><code>BASE_DIR</code></strong>: Calculates the directory containing <code>train.py</code> (<code>deepfake_project/train_model</code>).</li>
+<li><strong><code>IMG_SIZE</code></strong>: Specifies <span class="math">(128, 128)</span> pixels. Lower resolution keeps training fast and ensures it runs easily on personal systems (e.g., 8GB RAM).</li>
+<li><strong><code>BATCH_SIZE</code></strong>: The number of images processed at once before the model parameters are updated.</li>
+<li><strong><code>EPOCHS</code></strong>: The model goes through the entire dataset 10 times during training.</li>
+<li><strong><code>TRAIN_DIR</code> & <code>VAL_DIR</code></strong>: Locates training and validation dataset directories inside the <code>dataset</code> folder.</li>
+</ul>
+<pre><code class="language-python"># Lines 17-36: Model Construction
+def build_model():
+    base_model = MobileNetV2(weights='imagenet', include_top=False, input_shape=(128, 128, 3))
+    base_model.trainable = False
+</code></pre>
+<ul>
+<li><strong><code>weights='imagenet'</code></strong>: Loads weights pre-trained on 1.4 million images (ImageNet), providing the model with excellent general feature detectors (edges, shapes, eyes, noses).</li>
+<li><strong><code>include_top=False</code></strong>: Excludes the original ImageNet 1000-class classifier layer at the top, since we want a binary classifier (REAL vs. FAKE).</li>
+<li><strong><code>base_model.trainable = False</code></strong>: <strong>Freezes</strong> all MobileNetV2 layers. We preserve the feature-extracting capabilities and prevent them from changing during training, which speeds up convergence.</li>
+</ul>
+<pre><code class="language-python">    x = base_model.output
+    x = GlobalAveragePooling2D()(x)
+    x = Dense(128, activation='relu')(x)
+    x = Dropout(0.5)(x)
+    predictions = Dense(1, activation='sigmoid')(x)
+    
+    model = Model(inputs=base_model.input, outputs=predictions)
+</code></pre>
+<ul>
+<li><strong><code>GlobalAveragePooling2D()</code></strong>: flattens the spatial <span class="math">(4 \times 4 \times 1280)</span> output of MobileNetV2 to a vector of <span class="math">1280</span> values by averaging all values across spatial locations.</li>
+<li><strong><code>Dense(128, activation='relu')</code></strong>: A fully connected layer with 128 neurons. Uses the <strong>ReLU</strong> activation function to introduce non-linearity.</li>
+<li><strong><code>Dropout(0.5)</code></strong>: Randomly deactivates 50% of the neurons during training. This forces the network to learn redundant representations, preventing <strong>overfitting</strong>.</li>
+<li><strong><code>Dense(1, activation='sigmoid')</code></strong>: The final output neuron. The <strong>sigmoid</strong> activation outputs a single value between <span class="math">0.0</span> and <span class="math">1.0</span>, which represents the probability of the image being <strong>REAL</strong>.</li>
+<li><strong><code>Model(...)</code></strong>: Creates a single functional Keras model mapping original image inputs to predictions.</li>
+</ul>
+<pre><code class="language-python">    model.compile(optimizer=Adam(learning_rate=0.0001), 
+                  loss='binary_crossentropy', 
+                  metrics=['accuracy'])
+    return model
+</code></pre>
+<ul>
+<li><strong><code>Adam(learning_rate=0.0001)</code></strong>: Compiles the model with the Adam optimizer at a small learning rate (<span class="math">0.0001</span>) to make smooth, incremental weight adjustments.</li>
+<li><strong><code>loss='binary_crossentropy'</code></strong>: The standard loss function for binary classification. It calculates the error between the binary labels (0/1) and predicted probability.</li>
+<li><strong><code>metrics=['accuracy']</code></strong>: Measures the proportion of correctly classified images during training and validation.</li>
+</ul>
+<pre><code class="language-python"># Lines 38-82: Training Workflow
+def train():
+    train_datagen = ImageDataGenerator(
+        rescale=1./255,
+        rotation_range=20,
+        width_shift_range=0.2,
+        height_shift_range=0.2,
+        horizontal_flip=True,
+        fill_mode='nearest'
+    )
+    val_datagen = ImageDataGenerator(rescale=1./255)
+</code></pre>
+<ul>
+<li><strong><code>rescale=1./255</code></strong>: Normalizes pixel values from <span class="math">[0, 255]</span> to <span class="math">[0, 1.0]</span>. Neural networks perform significantly better with values scaled to small ranges.</li>
+<li><strong><code>rotation_range, width_shift_range, height_shift_range, horizontal_flip</code></strong>: <strong>Data Augmentation</strong> techniques. By artificially rotating, shifting, and flipping images, we increase the size and diversity of our training set, improving the model's ability to generalize to new images.</li>
+<li><strong><code>val_datagen</code></strong>: The validation data is <strong>never</strong> augmented; it is only rescaled by <span class="math">1./255</span> so we test accuracy on unmodified raw inputs.</li>
+</ul>
+<pre><code class="language-python">    train_generator = train_datagen.flow_from_directory(
+        TRAIN_DIR, target_size=IMG_SIZE, batch_size=BATCH_SIZE, class_mode='binary'
+    )
+    val_generator = val_datagen.flow_from_directory(
+        VAL_DIR, target_size=IMG_SIZE, batch_size=BATCH_SIZE, class_mode='binary'
+    )
+</code></pre>
+<ul>
+<li><strong><code>flow_from_directory</code></strong>: Automatically scans the folder directories (<code>REAL</code> and <code>FAKE</code> subfolders) inside <code>TRAIN_DIR</code> and <code>VAL_DIR</code>, labeling files as 0 or 1, resizing them on the fly, and feeding them to the training pipeline in batches.</li>
+</ul>
+<pre><code class="language-python">    model = build_model()
+    history = model.fit(
+        train_generator, epochs=EPOCHS, validation_data=val_generator
+    )
+    model.save('deepfake_model.keras')
+</code></pre>
+<ul>
+<li><strong><code>model.fit()</code></strong>: Executes the training process. The model makes predictions on batches, evaluates the loss, updates the dense layers using backpropagation, and measures accuracy on validation data at the end of each epoch.</li>
+<li><strong><code>model.save(...)</code></strong>: Saves the fully trained model in the native <strong>Keras 3 (.keras)</strong> format.</li>
+</ul>
+<hr/>
+<h3>B. The Backend Server (`web_app/app.py`)</h3>
+<p>This file sets up a Flask application that receives files, performs preprocessing, runs the saved Keras model, and performs emotion analysis.</p>
+<pre><code class="language-python"># Lines 1-8: Imports
+from flask import Flask, render_template, request, jsonify
+import keras
+from keras.models import load_model
+from keras.preprocessing import image
+import numpy as np
+import os
+from deepface import DeepFace
+import cv2
+</code></pre>
+<ul>
+<li><strong><code>Flask, render_template, request, jsonify</code></strong>: Flask components used to configure web serving, render HTML pages, intercept incoming requests, and return structured JSON responses.</li>
+<li><strong><code>load_model</code></strong>: Keras utility to load our saved <code>.keras</code> model from disk.</li>
+<li><strong><code>image</code></strong>: Keras image utilities for loading and transforming files.</li>
+<li><strong><code>numpy</code></strong>: Python numeric operations library. Used to format raw image arrays into mathematical tensors.</li>
+<li><strong><code>DeepFace</code></strong>: A facial analysis library used to detect age, gender, race, and emotion. Here, we isolate it to <strong>emotion analysis</strong>.</li>
+<li><strong><code>cv2</code></strong>: OpenCV library, a dependency used for image manipulation behind the scenes.</li>
+</ul>
+<pre><code class="language-python">app = Flask(__name__)
+
+# Paths
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = os.path.join(BASE_DIR, 'train_model', 'deepfake_model.keras')
+UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uploads')
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
+</code></pre>
+<ul>
+<li><strong><code>MODEL_PATH</code></strong>: Locates <code>deepfake_model.keras</code> inside the <code>train_model</code> folder.</li>
+<li><strong><code>UPLOAD_FOLDER</code></strong>: Locates/creates the <code>uploads</code> directory to temporarily store uploaded images for prediction.</li>
+<li><strong><code>ALLOWED_EXTENSIONS</code></strong>: Safeguards our API from processing non-image files.</li>
+</ul>
+<pre><code class="language-python"># Model Loading Lazy Strategy
+model = None
+
+def get_model():
+    global model
+    if model is None:
+        if os.path.exists(MODEL_PATH):
+            model = load_model(MODEL_PATH)
+    return model
+</code></pre>
+<ul>
+<li><strong><code>get_model()</code></strong>: Implements a <strong>lazy loading</strong> pattern. Instead of halting application startup if the model takes time to load, the model is loaded on the fly when the first request arrives, or loaded globally if available. This avoids system startup crashes.</li>
+</ul>
+<pre><code class="language-python">@app.route('/')
+def index():
+    return render_template('index.html')
+</code></pre>
+<ul>
+<li><strong><code>index()</code></strong>: Serves the main visual interface file (<code>index.html</code>) when users visit the root domain.</li>
+</ul>
+<pre><code class="language-python">@app.route('/predict', methods=['POST'])
+def predict():
+    if 'file' not in request.files:
+        return jsonify({'error': 'No file uploaded'}), 400
+    
+    file = request.files['file']
+    if file.filename == '':
+        return jsonify({'error': 'No file selected'}), 400
+</code></pre>
+<ul>
+<li><strong><code>/predict</code></strong>: The POST API endpoint where the frontend sends files.</li>
+<li><strong><code>request.files</code></strong>: Intercepts the multi-part form data upload. Returns a <code>400 Bad Request</code> if file objects are missing or invalid.</li>
+</ul>
+<pre><code class="language-python">    if file:
+        filepath = os.path.join(UPLOAD_FOLDER, file.filename)
+        file.save(filepath)
+</code></pre>
+<ul>
+<li><strong><code>file.save(filepath)</code></strong>: Saves the uploaded file onto server storage at the <code>uploads/</code> path, allowing other packages like Keras and DeepFace to load the local path.</li>
+</ul>
+<pre><code class="language-python">        try:
+            # 1. Preprocessing
+            img = image.load_img(filepath, target_size=(128, 128))
+            img_array = image.img_to_array(img)
+            img_array = np.expand_dims(img_array, axis=0)
+            img_array /= 255.0
+</code></pre>
+<ul>
+<li><strong><code>load_img(..., target_size=(128, 128))</code></strong>: Resizes the user's uploaded image to exactly match the <span class="math">128 \times 128</span> dimensions our model was trained on.</li>
+<li><strong><code>img_to_array</code></strong>: Converts the PIL image object into a floating-point NumPy array of shape <code>(128, 128, 3)</code>.</li>
+<li><strong><code>expand_dims(..., axis=0)</code></strong>: Adds a batch dimension, converting the shape to <code>(1, 128, 128, 3)</code>. TensorFlow models expect inputs in batches, even if there is only 1 image.</li>
+<li><strong><code>img_array /= 255.0</code></strong>: Normalizes pixel values exactly like the training generators.</li>
+</ul>
+<pre><code class="language-python">            # 2. Deepfake Model Inference
+            m = get_model()
+            prediction = m.predict(img_array)[0][0]
+            
+            is_real = prediction &gt; 0.5
+            status = "REAL" if is_real else "FAKE (AI)"
+            confidence = float(prediction if is_real else (1 - prediction)) * 100
+</code></pre>
+<ul>
+<li><strong><code>m.predict(img_array)[0][0]</code></strong>: Runs model inference. Returns a confidence score between 0.0 and 1.0.</li>
+<li><strong><code>prediction > 0.5</code></strong>: Decides whether the image is REAL or FAKE based on the binary boundary.</li>
+<li><strong><code>confidence</code></strong>: Converts the raw decimal probability into a human-readable percentage representing how sure the model is.</li>
+</ul>
+<pre><code class="language-python">            result = {
+                'status': status,
+                'confidence': f"{confidence:.2f}%",
+                'is_real': bool(is_real)
+            }
+</code></pre>
+<ul>
+<li>Bundles the binary results into a key-value dictionary ready for JSON serialization.</li>
+</ul>
+<pre><code class="language-python">            # 3. DeepFace Emotion Analysis
+            if is_real:
+                try:
+                    emotion_analysis = DeepFace.analyze(img_path=filepath, actions=['emotion'], enforce_detection=False)
+                    result['emotion'] = emotion_analysis[0]['dominant_emotion'].capitalize()
+                except Exception as e:
+                    result['emotion'] = "Unknown"
+</code></pre>
+<ul>
+<li><strong><code>if is_real</code></strong>: Evaluates emotional states <strong>only for REAL faces</strong>. We bypass emotion analysis on manipulated AI fakes.</li>
+<li><strong><code>DeepFace.analyze</code></strong>: Feeds the image path to DeepFace's default pre-trained VGG-Face network, analyzing 7 distinct facial expressions.</li>
+<li><strong><code>enforce_detection=False</code></strong>: Prevents DeepFace from throwing a harsh error and crashing the endpoint if a face is not aligned perfectly or if lighting is dark. It returns the best estimation instead.</li>
+<li><strong><code>result['emotion']</code></strong>: Adds the predicted primary emotion (e.g., "Happy") to the output dictionary.</li>
+</ul>
+<pre><code class="language-python">            return jsonify(result)
+</code></pre>
+<ul>
+<li><strong><code>jsonify(result)</code></strong>: Converts the python dictionary into a JSON formatted string and returns it to the client with a successful <code>200 OK</code> header.</li>
+</ul>
+<hr/>
+<h3>C. Client Logic (`web_app/static/js/script.js`)</h3>
+<p>This script implements drag-and-drop operations, uploads the image using AJAX, and updates the web UI dynamically.</p>
+<pre><code class="language-javascript">document.addEventListener('DOMContentLoaded', () =&gt; {
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const processingSection = document.getElementById('processing');
+    const uploadSection = document.querySelector('.upload-section');
+    const resultCard = document.getElementById('result-card');
+    const resultStatus = document.getElementById('result-status');
+    const confidenceRate = document.getElementById('confidence-rate');
+    const emotionDisplay = document.getElementById('emotion-display');
+    const emotionName = document.getElementById('emotion-name');
+    const resetBtn = document.getElementById('reset-btn');
+</code></pre>
+<ul>
+<li><strong><code>DOMContentLoaded</code></strong>: Waits until the browser completes basic DOM structure parsing before mounting event listeners. This prevents script failures on unloaded elements.</li>
+<li><strong><code>document.getElementById(...)</code></strong>: Grabs handles to HTML UI nodes (cards, zones, spinner) to manipulate them programmatically.</li>
+</ul>
+<pre><code class="language-javascript">    // Drag-and-drop actions
+    dropZone.addEventListener('dragover', (e) =&gt; {
+        e.preventDefault();
+        dropZone.classList.add('drop-zone--over');
+    });
+
+    ['dragleave', 'dragend'].forEach(type =&gt; {
+        dropZone.addEventListener(type, () =&gt; {
+            dropZone.classList.remove('drop-zone--over');
+        });
+    });
+</code></pre>
+<ul>
+<li><strong><code>dragover</code></strong>: Prevents the browser's default behavior (which is to open files in a new tab) and appends a CSS style class <code>.drop-zone--over</code> to add visual feedback (green highlighted border).</li>
+<li><strong><code>dragleave/dragend</code></strong>: Removes the highlight styles when user drags the file away from the browser window.</li>
+</ul>
+<pre><code class="language-javascript">    dropZone.addEventListener('click', () =&gt; {
+        fileInput.click();
+    });
+
+    dropZone.addEventListener('drop', (e) =&gt; {
+        e.preventDefault();
+        dropZone.classList.remove('drop-zone--over');
+        if (e.dataTransfer.files.length) {
+            handleFileUpload(e.dataTransfer.files[0]);
+        }
+    });
+</code></pre>
+<ul>
+<li><strong><code>dropZone.click</code></strong>: Clicking anywhere inside the dashed drop card triggers the invisible HTML file picker input.</li>
+<li><strong><code>drop</code></strong>: Intercepts the dropped file object from the event payload (<code>dataTransfer.files</code>) and forwards it to the upload handler.</li>
+</ul>
+<pre><code class="language-javascript">    function handleFileUpload(file) {
+        if (!file.type.startsWith('image/')) {
+            alert('Please upload an image file.');
+            return;
+        }
+
+        uploadSection.classList.add('hidden');
+        processingSection.classList.remove('hidden');
+</code></pre>
+<ul>
+<li><strong><code>file.type.startsWith('image/')</code></strong>: Verifies client-side that the uploaded file is indeed an image.</li>
+<li><strong><code>.hidden class toggle</code></strong>: Hides the main upload interface card and displays the active facial analysis spinner section to let the user know processing is underway.</li>
+</ul>
+<pre><code class="language-javascript">        const formData = new FormData();
+        formData.append('file', file);
+
+        fetch('/predict', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response =&gt; response.json())
+            .then(data =&gt; {
+                processingSection.classList.add('hidden');
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                    uploadSection.classList.remove('hidden');
+                    return;
+                }
+                displayResult(data);
+            });
+</code></pre>
+<ul>
+<li><strong><code>FormData()</code></strong>: Generates an in-memory representation of an HTML form submission. We append the file under the key <code>'file'</code>.</li>
+<li><strong><code>fetch('/predict', ...)</code></strong>: Performs an asynchronous network request. It posts the file payload to our Flask backend.</li>
+<li><strong><code>.then(...)</code></strong>: Processes the returned JSON. Hides the spinner and calls <code>displayResult</code> to draw the outputs on the UI.</li>
+</ul>
+<pre><code class="language-javascript">    function displayResult(data) {
+        resultCard.classList.remove('hidden');
+
+        resultStatus.textContent = data.status;
+        resultStatus.className = data.is_real ? 'status-real' : 'status-fake';
+        confidenceRate.textContent = `Confidence: ${data.confidence}`;
+
+        if (data.is_real &amp;&amp; data.emotion) {
+            emotionDisplay.classList.remove('hidden');
+            emotionName.textContent = data.emotion;
+        } else {
+            emotionDisplay.classList.add('hidden');
+        }
+    }
+</code></pre>
+<ul>
+<li><strong><code>displayResult()</code></strong>: Unhides the outcome card. If the classification is <strong>REAL</strong>, it applies a green style class (<code>.status-real</code>), displays the confidence percentage, and exposes the detected emotion badge. If <strong>FAKE</strong>, it applies a red style class (<code>.status-fake</code>) and hides the emotion section.</li>
+</ul>
+<hr/>
+<h3>D. Docker Configuration (`Dockerfile`)</h3>
+<p>Ensures clean, isolated deployment on cloud providers (such as Hugging Face Spaces).</p>
+<pre><code class="language-dockerfile">FROM python:3.11-slim
+</code></pre>
+<ul>
+<li><strong><code>FROM</code></strong>: Sets our container base image to lightweight Debian Linux pre-configured with Python 3.11.</li>
+</ul>
+<pre><code class="language-dockerfile">RUN apt-get update &amp;&amp; apt-get install -y \
+    libgl1 \
+    libglib2.0-0 \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+</code></pre>
+<ul>
+<li><strong><code>RUN apt-get</code></strong>: Installs crucial system libraries required by OpenCV (<code>cv2</code>) and DeepFace. Modern deep learning tools rely on lower-level OS graphics pipelines which are missing in barebones python base images. Installing <code>libgl1</code> and <code>libglib2.0-0</code> prevents runtime library load crashes.</li>
+</ul>
+<pre><code class="language-dockerfile">WORKDIR /app
+COPY web_app/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+</code></pre>
+<ul>
+<li><strong><code>WORKDIR /app</code></strong>: Creates and navigates to our virtual directory in the container.</li>
+<li><strong><code>COPY</code> & <code>RUN pip</code></strong>: Copies our package manifest and installs python requirements inside the container. Using <code>--no-cache-dir</code> keeps our docker image compact.</li>
+</ul>
+<pre><code class="language-dockerfile">COPY web_app/ .
+RUN mkdir -p train_model
+COPY train_model/deepfake_model.keras ./train_model/
+RUN mkdir -p uploads &amp;&amp; chmod 777 uploads
+</code></pre>
+<ul>
+<li>Copies the Flask web files and loads our pre-trained Keras model.</li>
+<li>Sets write permissions (<code>chmod 777</code>) on the <code>uploads/</code> folder so the web server can store temporary images safely inside the container.</li>
+</ul>
+<pre><code class="language-dockerfile">ENV FLASK_PORT=7860
+EXPOSE 7860
+CMD ["python", "app.py"]
+</code></pre>
+<ul>
+<li><strong><code>ENV FLASK_PORT=7860</code></strong>: Exposes port <strong>7860</strong>, which is the default port expected by Hugging Face Spaces.</li>
+<li><strong><code>CMD</code></strong>: Starts our application by executing <code>python app.py</code> when the container initializes.</li>
+</ul>
+<hr/>
+<div class="page-break"></div>
+<h2>3. High-Yield Viva (Oral Exam) Questions & Answers</h2>
+<p>Be prepared to answer these questions directly. They represent the core concepts examiners love to test.</p>
+<h3>Category 1: Deep Learning & Model Architecture</h3>
+<h4>Q1. Why did you choose MobileNetV2 for this project?</h4>
+<ul>
+<li><strong>Answer</strong>: "We chose <strong>MobileNetV2</strong> because it is a lightweight, highly efficient convolutional neural network. It uses <strong>Depthwise Separable Convolutions</strong> instead of traditional standard convolutions, which drastically reduces the number of mathematical operations and parameters. This makes it perfect for deployment in environments with constrained resources, such as CPU-only containers (like Hugging Face Spaces free tiers) or systems with limited RAM, while still maintaining highly competitive accuracy."</li>
+</ul>
+<h4>Q2. Can you explain what Transfer Learning is and how you used it?</h4>
+<ul>
+<li><strong>Answer</strong>: "Transfer learning is a machine learning technique where a model developed for a general task (like image classification on ImageNet) is reused as the starting point for a model on a secondary, specific task (like Deepfake classification).</li>
+</ul>
+<p>In our project:</p>
+<ol>
+<li>We loaded the pre-trained <strong>MobileNetV2</strong> base model, which already knows how to detect edge structures, shadows, shapes, and facial geometries.</li>
+<li>We <strong>froze</strong> the base model weights (<code>trainable = False</code>), meaning their parameters did not change during training.</li>
+<li>We added a custom <strong>classification head</strong> (Global Average Pooling, Dense layer with 128 neurons, Dropout, and a Sigmoid classification node).</li>
+<li>We trained only these custom dense layers to learn the specific differences between a REAL face and a FAKE (AI-generated) face."</li>
+</ol>
+<h4>Q3. What is the role of the Sigmoid activation function at the final layer?</h4>
+<ul>
+<li><strong>Answer</strong>: "Because Deepfake detection is a <strong>binary classification task</strong> (either REAL or FAKE), we need a model prediction between 0 and 1. The <strong>Sigmoid function</strong> mathematically maps any real-valued number into a probability range of <span class="math">[0, 1]</span>. We treat a prediction <span class="math">>0.5</span> as REAL and <span class="math">\le 0.5</span> as FAKE."</li>
+</ul>
+<h4>Q4. Why did you use the ReLU activation in the hidden dense layer?</h4>
+<ul>
+<li><strong>Answer</strong>: "The ReLU (Rectified Linear Unit) function returns <span class="math">0</span> if it receives negative inputs, and returns the input value itself if it receives positive values (<span class="math">f(x) = \max(0, x)</span>). We use it because it is computationally efficient and effectively resolves the <strong>Vanishing Gradient Problem</strong> during backpropagation, helping the neural network learn complex non-linear relationships quickly."</li>
+</ul>
+<h4>Q5. What is the purpose of the Dropout layer, and why set it to 0.5?</h4>
+<ul>
+<li><strong>Answer</strong>: "The Dropout layer is a <strong>regularization technique</strong> used to prevent <strong>overfitting</strong> (where a model performs exceptionally well on training data but poorly on unseen test data). By randomly disabling 50% of the neurons in that dense layer during each training step, we force the network to distribute learning and prevent individual neurons from co-adapting too tightly to the training dataset."</li>
+</ul>
+<h4>Q6. What loss function did you compile your model with and why?</h4>
+<ul>
+<li><strong>Answer</strong>: "We compiled the model with <strong>Binary Crossentropy</strong> (also known as log loss). It is the standard loss metric for binary classifications, measuring the difference between the true binary labels (<span class="math">y \in \{0,1\}</span>) and the predicted probabilities (<span class="math">p \in [0, 1]</span>). It heavily penalizes confident but incorrect predictions, guiding the optimizer to adjust weights in the right direction."</li>
+</ul>
+<hr/>
+<h3>Category 2: Data Preprocessing & Augmentation</h3>
+<h4>Q7. Why did you divide the images by 255.0?</h4>
+<ul>
+<li><strong>Answer</strong>: "Original image pixels are represented as 8-bit integers ranging from <span class="math">[0, 255]</span>. Neural networks use gradient descent algorithms which converge much faster and perform more predictably when features are normalized to a consistent, small range like <span class="math">[0, 1.0]</span>. Normalizing pixel values prevents large weights from dominating the gradients."</li>
+</ul>
+<h4>Q8. What is Data Augmentation and why did you use it?</h4>
+<ul>
+<li><strong>Answer</strong>: "Data Augmentation applies random, realistic geometric transformations—such as rotations, horizontal flips, and width/height shifts—to the training images during training. It creates modified versions of our images on the fly. This prevents the model from memorizing exact pixel alignments (preventing overfitting) and allows it to generalize better when analyzing photos taken from different angles or in varying lighting conditions."</li>
+</ul>
+<hr/>
+<h3>Category 3: Emotion Analysis & Library Integration</h3>
+<h4>Q9. How is the Emotion Analysis implemented?</h4>
+<ul>
+<li><strong>Answer</strong>: "We integrated the <strong>DeepFace</strong> framework. If our primary MobileNetV2 model classifies a face as <strong>REAL</strong>, we pass the image path to <code>DeepFace.analyze()</code>. Internally, DeepFace leverages a pre-trained <strong>VGG-Face</strong> model structure to calculate probability scores across 7 distinct emotions (Angry, Disgust, Fear, Happy, Sad, Surprise, Neutral) and returns the dominant emotion."</li>
+</ul>
+<h4>Q10. Why do you perform Emotion Analysis only on images classified as REAL?</h4>
+<ul>
+<li><strong>Answer</strong>: "AI-generated deepfakes often have synthetic facial expressions or lack biological authenticity. Running emotion analysis on deepfakes is logically flawed because the emotions themselves are artificially synthesized. By isolating emotion detection to only authentic, real human faces, we provide reliable insights into actual human facial psychology while optimizing computational efficiency."</li>
+</ul>
+<h4>Q11. What is the significance of the parameter `enforce_detection=False` in DeepFace?</h4>
+<ul>
+<li><strong>Answer</strong>: "By default, if DeepFace cannot detect a highly distinct face in the image using its face detectors (due to shadows, head tilt, or crop alignment), it throws an exception and halts execution. Setting <code>enforce_detection=False</code> ensures that the API continues processing, extracting the best emotional features it can find without throwing a server crash error."</li>
+</ul>
+<hr/>
+<h3>Category 4: Web Integration & Flask Architecture</h3>
+<h4>Q12. How does the frontend communicate with the backend?</h4>
+<ul>
+<li><strong>Answer</strong>: "Communication is done via <strong>AJAX (Asynchronous JavaScript and XML)</strong> using the modern browser <strong>Fetch API</strong>. When a user drops an image:</li>
+</ul>
+<ol>
+<li>JavaScript intercepts the action, packages the file into a <code>FormData</code> object.</li>
+<li>It sends an asynchronous HTTP <code>POST</code> request to the backend's <code>/predict</code> route.</li>
+<li>The Flask server processes the image, runs the deep learning model, and returns a JSON payload containing the prediction status, confidence rate, and emotion.</li>
+<li>The JavaScript receives this response, parses the data on the fly, and updates the HTML content dynamically. This provides a fluid experience without page refreshes."</li>
+</ol>
+<h4>Q13. Why did you implement a lazy loading strategy (`get_model()`) for the neural network model in Flask?</h4>
+<ul>
+<li><strong>Answer</strong>: "Loading deep learning models using <code>keras.models.load_model()</code> requires substantial computational overhead (reading weights from disk, building the tensor execution graph). If we load this model globally when starting the Flask app, the app can freeze or timeout during server startup, especially on free cloud environments with tight boot limits. Using <code>get_model()</code> loads the model only when it is needed, avoiding cold-start boot timeout failures."</li>
+</ul>
+<hr/>
+<h3>Category 5: Deployment, Challenges & Practical Solutions</h3>
+<h4>Q14. What deployment structure did you implement?</h4>
+<ul>
+<li><strong>Answer</strong>: "We <strong>dockerized</strong> the application and hosted the container on <strong>Hugging Face Spaces</strong>. Docker bundles our Python files, the Flask API, the saved <code>.keras</code> model, package dependencies, and operating system packages into a single container image. This guarantees that the project runs exactly the same way in the cloud as it does on our local development system, regardless of differences in the underlying operating system."</li>
+</ul>
+<h4>Q15. What technical challenges did you face and how did you resolve them?</h4>
+<ul>
+<li><strong>Answer</strong>: *"We successfully overcame three critical issues during development:*</li>
+</ul>
+<ol>
+<li><strong>Keras 2 vs Keras 3 Incompatibility</strong>: *Initially, saving model weights as <code>.h5</code> files caused deserialization errors when moving between newer Keras environments. We resolved this by retraining the model and saving it in the modern, native Keras 3 <code>.keras</code> format.*</li>
+<li><strong>Functional Deserialization Error</strong>: *We hit conflicts between <code>tensorflow.keras</code> and standalone <code>keras</code>. We fixed this by standardizing imports to use the direct <code>import keras</code> package in both <code>train.py</code> and <code>app.py</code>.*</li>
+<li><strong>Docker Deployment OS Libraries</strong>: *During cloud hosting, our application crashed because OpenCV and DeepFace require lower-level system graphics libraries (<code>libgl.so</code>). We resolved this by editing our <code>Dockerfile</code> to install <code>libgl1</code> and <code>libglib2.0-0</code> packages during container build phase."*</li>
+</ol>
+<hr/>
+<div class="page-break"></div>
+<h2>4. Key Performance Highlights of Your Model</h2>
+<ul>
+<li><strong>Training Accuracy</strong>: <strong>99.22%</strong></li>
+<li><strong>Validation Accuracy</strong>: <strong>99.50%</strong></li>
+<li><strong>Inference Speed</strong>: Sub-second execution (due to lightweight MobileNetV2 footprint).</li>
+</ul>
+<hr/>
+<div class="page-break"></div>
+<h2>5. Tips for Tomorrow's Presentation</h2>
+<ol>
+<li><strong>Start with the Problem</strong>: Begin by explaining *why* deepfake detection is crucial today (misinformation, identity theft, security) and how emotion analysis adds psychological value.</li>
+<li><strong>Show the Web Demo First</strong>: Examiners are visual people. Open the Hugging Face space, drop a real image (show the green Real alert and the Emotion badge), then drop a deepfake image (show the red Fake warning). This instantly grabs their attention.</li>
+<li><strong>Explain the Architecture</strong>: Use the terms <strong>Transfer Learning</strong>, <strong>MobileNetV2</strong>, <strong>Sigmoid Activation</strong>, and <strong>DeepFace (VGG-Face)</strong>. These technical terms show depth of knowledge.</li>
+<li><strong>Be Honest & Explain the Troubleshooting</strong>: If asked about challenges, walk them through the Keras 2 vs Keras 3 format issue. Examiners love students who understand debugging, as it proves they actually wrote and tested the code!</li>
+</ol>
+<p><strong>Good luck with your presentation tomorrow! You are fully prepared!</strong></p>
+    </div>
+
+    <div class="print-btn-container no-print" style="margin-top: 40px;">
+        <button class="print-btn" onclick="window.print()">Export / Save as PDF</button>
+    </div>
+
+</body>
+</html>

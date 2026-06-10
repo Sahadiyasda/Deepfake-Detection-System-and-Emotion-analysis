@@ -1,0 +1,13 @@
+train_model/dataset/
+train_model/deepfake_model.h5
+train_model/deepfake_model.keras
+
+*.h5
+*.keras
+
+web_app/uploads/
+
+__pycache__/
+*.pyc
+venv/
+.env
